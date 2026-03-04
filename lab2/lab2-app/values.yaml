@@ -1,0 +1,14 @@
+replicaCount: 1
+
+image:
+  repository: harbor.k8s.labs.itmo.loc/public/lab2-app
+  tag: latest
+
+redis:
+  host: redis-master
+
+qdrant:
+  host: qdrant
+
+ingress:
+  host: app.k8s.labs.itmo.loc

@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: harbor-ingress
+  namespace: harbor
+spec:
+  ingressClassName: "nginx"
+  tls:
+  - hosts:
+    - harbor.k8s.labs.itmo.loc
+    secretName: wildcard-k8s-labs-itmo-loc
+  rules:
+  - host: harbor.k8s.labs.itmo.loc
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: harbor-core
+            port:
+              number: 80
